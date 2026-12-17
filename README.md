@@ -1,15 +1,15 @@
 <div align="center">
 
-# O'Reilly Interactive Sprint Builder 
+# Interactive Sprint Builder
 
-**Turn any technical topic, lecture, or syllabus into a self-contained, O'Reilly-styled Arabic interactive engineering handbook in a single HTML file.**
+**Plan, build, and merge interactive bilingual (EN default + AR RTL switch) visual engineering lessons and multi-chapter courses in a single self-contained HTML app.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-crimson.svg?style=flat-square)](https://opensource.org/licenses/MIT)
-[![Output: Single-File HTML](https://img.shields.io/badge/Output-Single--File_HTML5-006677?style=flat-square)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-e2705a.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+[![Output: Single-File HTML](https://img.shields.io/badge/Output-Single--File_HTML5-2a2b2f?style=flat-square)](#)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero_(Vanilla_JS)-2ea44f?style=flat-square)](#)
-[![Language: RTL Arabic + LTR Code](https://img.shields.io/badge/Layout-Bilingual_(RTL_Arabic_%2B_LTR_Code)-d97706?style=flat-square)](#)
+[![Language: Bilingual EN + AR RTL](https://img.shields.io/badge/Layout-Bilingual_(EN_Default_%2B_AR_RTL)-d97706?style=flat-square)](#)
 
-[📖 **How It Works**](#-core-workflow--commands) · [⚡ **Installation**](#-installation--setup) · [🧠 **Recommended Models (Argon)**](#-recommended-models--execution-strategy)
+[📖 **How It Works**](#-core-workflow--commands) · [📦 **Structure**](#-repository-structure) · [⚡ **Installation**](#-installation--setup)
 
 </div>
 
@@ -17,142 +17,96 @@
 
 ## 💡 Why This Skill Exists
 
-Reading static PDFs, scattered lecture slides, or long walls of AI-generated chat text is passive and easy to forget. Technical mastery requires **experimentation, architectural trade-offs, and active recall**.
+Reading static PDFs, scattered lecture slides, or long walls of AI-generated chat text is passive and easy to forget. Technical mastery requires **visual mental models, real code inspection, and active step-by-step exploration**.
 
-**`oreilly-interactive-sprint-builder`** transforms raw technical curricula, syllabus images, or engineering topics into rich, **single-file interactive HTML study sprints** inspired by classic **O'Reilly Media** editions.
+**`interactive-sprint-builder`** (`Interactive-Sprint-Builder`) transforms technical topics, book chapters, syllabi, or multi-file codebases into **single-file interactive visual engineering lessons and courses** modeled after **Algo Lab** (`byte-sized-algorithms.vercel.app`) with **O'Reilly 20/80** technical depth (20% concise under-the-hood mechanics, 80% practical engineering, code, and trade-offs).
 
-Every generated Sprint is a 100% self-contained `.html` file that runs offline in any desktop or mobile browser—complete with custom Vanilla JS simulators, CLI emulators, diagnostic quizzes, a real-world troubleshooting cookbook, and automatic progress persistence via `localStorage`.
+Every generated lesson or merged course is a 100% self-contained `.html` file that runs on desktop and mobile—complete with animated isometric SVG diagrams, a dark spotlighted code panel (or full codebase explorer), facts/memory cards, live `EN`/`AR` RTL switching, light/dark themes, and `localStorage` persistence.
 
 ---
 
 ## ✨ Key Features
 
-* 🎨 **Authentic O'Reilly Editorial Aesthetic:**
-  * Signature Crimson (`#D3002D`), Editorial Paper (`#FAF8F5`), and Technical Teal (`#006677`) palette with seamless one-click **Slate Dark Mode (`#090D16`)**.
-  * Custom inline `<svg>` woodcut-style animal illustrations tailored to each Sprint's theme (zero heavy Base64 bloat).
-* 🌍 **Precision Bilingual Engineering Layout (RTL + LTR):**
-  * Clear, deep **RTL Arabic (`dir="rtl"`)** explanations, architectural narratives, and analogies paired with strict **LTR (`dir="ltr"`, `.ltr-code`)** isolation for code blocks, terminal emulators, configuration files, and technical identifiers.
-* 🧪 **Stateful Vanilla JS Interactive Labs (Every Chapter):**
-  * No static theory dumps. Every chapter embeds a working interactive simulator—such as a Live CLI Emulator, Architectural Trade-off Matrix, Packet/Memory Inspector, Config Generator, or Bug Hunter.
-* 🧠 **Built-in Active Recall & Diagnostics:**
-  * **Chapter 0 Pre-Assessment:** 6 diagnostic questions targeting common engineering misconceptions before you begin.
-  * **Per-Chapter Checkpoint Quizzes:** 4 deep-comprehension multiple-choice questions per chapter with instant visual feedback and detailed engineering explanations.
-* 🧰 **Production Field Guide (Cookbook Modal) & Capstone:**
-  * Includes an interactive **Capstone Project Checklist** and a slide-out **Cookbook Drawer (`درج السيناريوهات العملية`)** featuring 4–6 real-world production troubleshooting recipes.
-* 💾 **Automatic `localStorage` Persistence:**
-  * Remembers completed chapters, quiz answers, dark mode preferences, and capstone checkboxes across page reloads using a unique `SPRINT_STORAGE_KEY`.
-* 📱 **Mobile-First & Touch-Ready:**
-  * Off-canvas collapsible sidebar drawer (`#sidebarNav`), responsive table wrappers, and touch-friendly interactive controls (`min-height: 38px`) with zero horizontal overflow.
+* 🎨 **Algo Lab Tactile Paper-and-Coral Shell:**
+  * Warm paper palette (`#f7f4ee`) with subtle grain texture, coral accent (`#e2705a`), and crisp Dark Mode (`#0b0c0e` / `#141518`).
+  * Desktop 3-column workspace (collapsible course tree sidebar, center isometric stage + horizontal step rail, independently scrolling right reading rail) that adapts cleanly to tablet and mobile with a sticky full-bleed diagram and frosted bottom navigation bar.
+* 🌍 **Bilingual EN Default + AR RTL Switch:**
+  * Defaults to English (`lang="en" dir="ltr"`) with a live topbar `EN` / `AR` toggle that flips `dir="rtl"` using logical CSS properties and persists in `localStorage`.
+  * Locks `<svg dir="ltr">` and `.code-panel` strictly LTR (`unicode-bidi: isolate`) so isometric geometry, arrows, and code never reverse.
+* 🧊 **Bespoke Isometric SVG Diagrams & Touch Gestures:**
+  * Crisp 4-layer painter-ordered SVG scenes (`#layer-platforms`, `#layer-edges`, `#layer-nodes`, `#layer-overlays`) with coral-hatched cubes, fading diamond floor grids, and `requestAnimationFrame` + `path.getPointAtLength()` packet animations.
+  * Zoom-conditional mobile gestures: swipe to change steps at `1x`, drag to pan when zoomed, pinch-to-zoom (`1x–2.8x`), double-tap zoom, `Play/Pause/Replay`, `Fullscreen`, and dynamic `Fit` reset.
+* 💻 **Spotlighted Code Panel & Codebase Walkthroughs:**
+  * Pseudocode mode (`focusLines`) or full source codebase explorer (`codePanelMode: "files"`) with file tabs, cross-file jump chips, hanging indents, and `.is-focus` line spotlighting.
+  * Paired with either a **Facts Card** (key/value chips + assumption note) or a **Memory / State Table** (`.memory`).
+* 🔗 **Multi-Chapter Course Merging (`/merge`) & Unified Schema:**
+  * Drives every view from one `<script id="lesson-data" type="application/json">` contract.
+  * Combines multiple generated lessons (and legacy `/build-d` files) into a unified course app with a collapsible chapter tree, `Ctrl K` / `Cmd K` search modal, global progress pill, and responsive cheatsheet cards.
 
 ---
 
 ## 🛠️ Core Workflow & Commands
 
-The skill operates across three specialized modes using slash commands:
-
 | Command | Mode | Purpose |
 | :--- | :--- | :--- |
-| **`/details [topic / syllabus]`** | **Curriculum Architect (Chat Mode)** | Analyzes a topic, lecture notes, or syllabus image and designs a structured Sprint Blueprint (animal theme, Chapter 0 pre-assessment, Chapters 1–7 breakdown, interactive simulator specs, quizzes, and Cookbook scenarios). Outputs a ready-to-copy `/build` prompt block. |
-| **`/build [Sprint blueprint]`** | **Full HTML Generator (Task Mode)** | Generates the complete, runnable, zero-dependency `<!DOCTYPE html>` file inside a single code block with zero truncation or `// TODO` placeholders. |
-| **`/lab [description]`** | **Simulator Builder (Patch Mode)** | Creates or upgrades a specific interactive Vanilla JS lab or simulator module to drop into an existing Sprint file. |
-| **`/fix [description]`** | **Targeted Patch (Patch Mode)** | Fixes layout issues, updates RTL/LTR alignment, or refines a specific section/simulator without regenerating the entire handbook from scratch. |
+| **`/details <topic or codebase>`** | **Course & Lesson Architect** | Designs the numbered chapter tree, step-by-step table (`Concept`, `Example`, `Rule`, `Caveat`, `Takeaway`), bespoke isometric scene plan, and code/facts mapping (plus an Inter-File Collaboration Map for codebases). |
+| **`/build <topic, blueprint, or codebase>`** | **Single-File HTML Generator** | Generates a complete, self-contained HTML lesson following `references/design-system.md`, `references/isometric-svg-guide.md`, and `references/lesson-data-schema.md`. |
+| **`/merge`** | **Multi-Chapter Course Bundler** | Extracts `<script id="lesson-data">` (and legacy `/build-d` data) from multiple lesson HTML files into one deduplicated multi-chapter course app with search, progress tracking, and cheatsheets. |
+| **`/fix <changes>`** | **Targeted Upgrade or Bug Fix** | Upgrades or patches an existing lesson or course HTML file while preserving the Algo Lab tokens and `<script id="lesson-data">` contract. |
 
 ---
 
 ## 🚀 End-to-End Usage Example
 
 ### Step 1: Plan the Curriculum (`/details`)
-Ask the agent to architect your topic:
-
 ```text
-/details Docker Containers, Image Layers, Networking, and Production Security
+/details Big-O Notation, Sliding Window, and Rate Limiting
 ```
 
-> **What happens:** The AI breaks the topic down into a structured 7-chapter Sprint Blueprint, defines the custom interactive simulator for each chapter (e.g., *Interactive Dockerfile Layer Cache Simulator*, *Bridge vs. Host Network Packet Router*), and provides a ready-to-copy `/build` prompt at the end.
-
-### Step 2: Generate the Interactive Handbook (`/build`)
-Open a **fresh chat session** (recommended to maximize output token capacity) and paste the generated `/build` block:
-
+### Step 2: Generate an Interactive Lesson (`/build`)
 ```text
-/build [Paste the Sprint Blueprint generated from Step 1]
+/build [Paste a lesson blueprint from Step 1, a topic, or source code files]
 ```
 
-> **What happens:** The AI dedicates 100% of its output token budget to generating the complete, self-contained `.html` file. Save it as `sprint-docker.html` and open it directly in any browser!
-
-### Step 3: Upgrade or Patch a Section (`/lab` or `/fix`)
-Want to enhance a simulator without rebuilding the entire file?
-
+### Step 3: Merge Lessons into a Full Course (`/merge`)
 ```text
-/lab Create an interactive Kubernetes Pod resource request/limit OOMKilled simulator for Chapter 3
+/merge [Provide your generated lesson HTML files]
+```
+
+### Step 4: Refine or Patch (`/fix`)
+```text
+/fix Add an Arabic step label adjustment and highlight the error path in Step 4
 ```
 
 ---
 
 ## 📦 Repository Structure
 
-The repository is kept minimal and focused strictly on the executable skill:
-
 ```text
-oreilly-interactive-sprint-builder/
-├── README.md                        # Documentation, commands, and execution guide
-├── SKILL.md                         # Core Agent Skill definition and workflow rules
+Interactive-Sprint-Builder/
+├── README.md                              # Documentation, commands, and setup guide
+├── SKILL.md                               # Core Agent Skill definition and workflow rules
 └── references/
-    ├── html-architecture.md         # Strict CSS, DOM structure, JS state, and responsive specs
-    └── sprint_6_example.html        # Gold-standard reference implementation
+    ├── design-system.md                   # Algo Lab tokens, 3-column & mobile breakpoints, RTL rules
+    ├── isometric-svg-guide.md             # 4-layer isometric SVG primitives, animations, and gestures
+    └── lesson-data-schema.md              # Unified JSON data contract for /build and /merge
 ```
 
 ---
 
 ## ⚡ Installation & Setup
 
-### Option 1: Native Agent Skill (Gemini / Claude Code / Cursor)
-If your environment supports modular Agent Skills (`SKILL.md` + `references/`):
+### Option 1: Native Agent Skill (Antigravity / Gemini / Claude Code / Cursor)
 1. Clone this repository into your skills directory:
    ```bash
-   git clone [https://github.com/https://github.com/Hazem-Soliman-dev/Interactive-Sprint-Builder.git](https://github.com/Hazem-Soliman-dev/Interactive-Sprint-Builder.git)
+   git clone https://github.com/Hazem-Soliman-dev/Interactive-Sprint-Builder.git
    ```
-2. Trigger the skill anytime in chat using `/details`, `/build`, `/lab`, or `/fix`.
+2. Trigger the skill anytime in chat using `/details`, `/build`, `/merge`, or `/fix`.
 
 ### Option 2: Custom Gems / Claude Projects / Custom GPTs
 1. Create a new **Gem** (Gemini), **Project** (Claude), or **Custom GPT** (OpenAI).
 2. Paste the contents of `SKILL.md` into the **System Instructions** field.
-3. Attach `references/html-architecture.md` and `references/sprint_6_example.html` under the **Knowledge / Project Files** section.
-
-### Option 3: Direct Chat Prompting (Arena / Web Chat UI)
-If using a standard chat window without a skill engine:
-1. Attach or copy `SKILL.md` along with `references/html-architecture.md` in your initial message.
-2. Run your `/details` and `/build` commands directly.
-
----
-
-## 🧠 Recommended Models & Execution Strategy
-
-Because `/build` generates a **complete, production-grade single-file application** (7 chapters + custom CSS + 7 interactive Vanilla JS simulators + quizzes + Cookbook modal + `localStorage` engine) in a **single pass**, your model selection is critical.
-
-### 🏆 Why High-Endurance Coding Models Like **Argon** Excel
-When executing `/build`, we strongly recommend high-output, long-context coding and reasoning models such as **Argon** (and leading frontier reasoning models):
-
-1. **Zero-Truncation Endurance (1,500+ Lines in One Pass):**
-   Standard models often fatigue after 400–500 lines and insert lazy placeholders like `<!-- Repeat for Chapters 4-7 -->` or `// TODO: implement simulator`. **Argon** strictly respects the non-truncation constraint, writing out all 7 chapters, quiz explanations, and complete JavaScript logic from `<!DOCTYPE html>` to `</html>`.
-2. **Complex Stateful Vanilla JS Generation:**
-   Building 7 distinct interactive simulators in a single file without ID collisions or broken event listeners requires strong code synthesis. **Argon** reliably wires DOM controls, dynamic visual feedback, and `localStorage` persistence cleanly on the first run.
-3. **Strict RTL/LTR Bidirectional Hygiene:**
-   Mixing Arabic technical prose with embedded CLI emulators and code blocks can easily break flexbox/grid layouts on mobile. High-precision models follow the `references/html-architecture.md` rules (`dir="rtl"` vs. `.ltr-code`) without layout drift.
-
-### 💡 Best Practices for Maximum Quality
-* **Separate Planning from Building (The 2-Session Rule):**
-  Always run `/details` in one session, copy the resulting Sprint Blueprint, and run `/build` in a **brand-new chat session**. This guarantees 100% of the model's context and output token ceiling is dedicated to generating the HTML file.
-* **Keep Sprints Focused:**
-  If a curriculum is massive (e.g., an entire university course), let `/details` split it into **Multiple Sprints** (Sprint 1, Sprint 2, Sprint 3) and run `/build` for one Sprint at a time so every chapter gets deep explanations and rich simulators.
-
----
-
-## 🤝 Contributing
-
-Contributions, new interactive simulator templates, and architectural improvements are welcome!
-1. Fork the repository.
-2. Submit your improvements to `SKILL.md` or `references/html-architecture.md`.
-3. Open a Pull Request.
+3. Attach all three files from `references/` (`design-system.md`, `isometric-svg-guide.md`, `lesson-data-schema.md`) under **Knowledge / Project Files**.
 
 ---
 

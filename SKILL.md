@@ -1,67 +1,77 @@
 ---
-name: oreilly-interactive-sprint-builder
-description: Plan and build interactive Arabic O'Reilly-style Single-File HTML study sprints and technical handbooks. Trigger whenever the user uses commands like /details, /build, /lab, or /fix, or asks to design, plan, or generate an O'Reilly interactive study guide, sprint handbook, or technical curriculum in HTML.
+name: interactive-sprint-builder
+description: Plan, build, and merge interactive bilingual (English default with Arabic RTL switch) visual engineering lessons and multi-chapter courses modeled after Algo Lab (byte-sized-algorithms.vercel.app) with O'Reilly 20/80 technical depth. Trigger whenever the user uses /details, /build, /merge, or /fix, or asks to plan a technical curriculum, build an interactive isometric diagram lesson, create a codebase walkthrough with full source code spotlighting, or merge lessons into a unified interactive course HTML app.
 ---
 
-# O'Reilly Interactive Sprint Builder
+# Interactive Sprint Builder
 
-Design and generate comprehensive, single-file interactive Arabic technical handbooks modeled after O'Reilly Media editions, complete with interactive Vanilla JS simulators, terminal emulators, diagnostic pre-assessments, chapter quizzes, cookbook drawers, dark mode, mobile responsiveness, and `localStorage` state persistence.
+Plan, build, and merge interactive bilingual (EN default + AR switch) technical lessons and courses in a single self-contained HTML app modeled after the Algo Lab tactile paper-and-coral app shell, engineered mobile-first while preserving the full 3-column desktop experience.
 
 ## When to Use
 
-- The user invokes `/details [topic or curriculum]` to plan and structure a technical topic or syllabus into interactive Sprints.
-- The user invokes `/build [Sprint blueprint]` to generate the complete, self-contained interactive HTML file for a specific Sprint.
-- The user invokes `/lab [description]` or `/fix [description]` to create, upgrade, or patch an interactive simulator or section inside an existing Sprint HTML file.
-- The user shares syllabus images, lecture notes, or technical topics and asks to turn them into an O'Reilly interactive study guide.
+- Running `/details <topic or codebase>` to architect a course tree and step-by-step lesson blueprint before building.
+- Running `/build <topic, blueprint, or codebase>` to generate a complete, self-contained single-file HTML lesson ready for Canvas Preview on mobile and desktop.
+- Running `/merge` to combine multiple HTML lessons (both `interactive-sprint-builder` / `lab-builder` and legacy `/build-d` files) into a unified multi-chapter interactive course app with a collapsible course tree, global progress bar, search modal, and responsive cheatsheets.
+- Running `/fix <changes>` to upgrade, debug, or refine an existing lesson or course HTML file.
 
-## Core Workflow & Commands
+## Core Editorial and Engineering Principles
 
-Operate in one of three modes depending on the user's command:
+1. **O'Reilly 20/80 Engineering Rule**: Keep 20% concise "under the hood" mechanics and 80% practical engineering, real-world scenarios, code, or trade-offs. Ban textbook history and filler.
+2. **Short Scannable Step Prose**: Write step bodies as 1 to 3 short paragraphs (1 to 3 sentences each) using `<strong>` for key terms, `<em>` for variables, and inline `<code>` for identifiers. Pair with a single-sentence coral `.note` callout (`Notice`, `Rule of thumb`, `Watch out`, `Read it as`). Avoid bullet lists inside `.step-card__body` (use `.note`, `.facts-card`, or `.memory` table instead).
+3. **Bilingual EN Default + AR RTL Switch**: Default to English (`lang="en" dir="ltr"`) with a live topbar language switch (`EN` / `AR`) that flips `dir="rtl"` using logical CSS properties and persists in `localStorage` (`'l'`). Keep `<svg dir="ltr">` and `.code-panel` strictly LTR so isometric geometry, arrows, and code never reverse. In Arabic mode, use clear Egyptian/Modern Tech-Arabic keeping engineering terms in English inline.
+4. **Algo Lab Visual Fidelity (Mobile-First + Desktop 3-Column)**: Always read `references/design-system.md` and `references/isometric-svg-guide.md` before executing `/build`, `/merge`, or `/fix`. Never invent ad-hoc colors, radii, or layouts when tokens exist.
+5. **Single Source of Truth**: Drive the isometric scene, horizontal step rail, step explanation card, dark code panel (or Full Source Code Explorer), and facts/memory card from one `activeStepIndex` state backed by `<script id="lesson-data" type="application/json">`.
+6. **Direct Canvas Preview and Size Discipline**: Save every generated HTML file to `<workspace_directory>/artifacts/file_generation/ttl=63d/output/<slug>.html` and display it with `google:show_file` (`file_type: "text/html"`, omitting `presentation_mode` so it opens directly in Canvas Preview). Use Google Fonts (`Inter`, `JetBrains Mono`, `Cairo`) with system fallbacks rather than large base64 WOFF2 blobs so single lessons stay compact and open reliably in Canvas Preview on mobile (`is_canvas: true`).
 
-### Mode 1: `/details` (Curriculum Architecture & Sprint Planning - Chat Mode)
+## Workflow Modes
 
-When the user runs `/details` (or asks to plan a topic before building):
+### Mode 1: `/details` (Course Tree and Lesson Blueprint in Chat)
 
-1. **Analyze the Scope**: Break down the provided topic, technology, or syllabus image into logical **Sprints** (or focus deeply on a single Sprint if specified).
-2. **Design Each Sprint Blueprint**: For each Sprint, outline in clear Arabic with English technical terms:
-   - **Sprint Metadata**: Title, subtitle, O'Reilly symbolic animal (Woodcut theme), and core engineering objective.
-   - **Chapter 0 (Overview & Pre-Assessment)**: Summary of the roadmap and 6 diagnostic pre-assessment questions (covering common misconceptions and architectural trade-offs).
-   - **Chapters 1 to 7 (Deep-Dive Engineering Chapters)**:
-     - Detailed sub-sections: The engineering problem, "Under the Hood" mechanics, production best practices, and O'Reilly Callouts (`Tip`, `Note`, `Warning`).
-     - **Interactive Lab / Simulator Specification**: Define the exact interactive tool for each chapter (e.g., Live CLI Emulator, Architectural Trade-off Matrix, Memory/Packet Inspector, Config Generator, or Bug Hunter).
-     - **Chapter Checkpoint Quiz**: 4 multiple-choice questions testing deep comprehension.
-   - **Capstone Project & Field Guide (Cookbook)**:
-     - Step-by-step interactive project checklist (`Capstone Checklist`).
-     - 4 to 6 real-world production scenarios and troubleshooting recipes for the Cookbook Modal (`درج السيناريوهات العملية`).
-3. **Output Ready-to-Copy Blueprints**: End the response with a clean, copy-pasteable `/build` prompt block for each Sprint so the user can paste it directly into a fresh chat session to maximize output token capacity.
+When the user runs `/details` on a topic, syllabus, book chapter, or codebase:
 
-### Mode 2: `/build` (Full Single-File HTML Generation - Task Mode)
+1. **Course Tree Hierarchy**: Organize the subject into numbered chapters (`01. Foundations`, `02. ...`) and focused micro-lessons (`Lesson N of M`) that map directly to the Algo Lab left sidebar tree.
+2. **Per-Lesson Blueprint**: For each lesson, define:
+   - **Title and Metadata**: Plain title-case noun phrase, chapter number chip, and step count (typically 4 to 7 steps for concepts, or 8 to 10 steps for multi-file codebases).
+   - **Sequential Step Table**: Step number, short label (for the horizontal step rail), 1-word tag chip (`Concept`, `Example`, `Rule`, `Caveat`, `Takeaway`, or `Problem`/`Fix`), core 20/80 mechanism, and 1-sentence coral `Notice` callout.
+   - **Bespoke Isometric Scene Plan**: Specify the platforms, coral-hatched cube stacks, dark pill tags, leader lines, and exact visual state transitions across steps.
+   - **Right Rail Data Cards**: Specify the dark **Code Panel** content (concise pseudocode with `.is-focus` line numbers per step, or full source file line mapping for codebases) and choose either a **Facts Card** (key/value chips + assumption note) or a **Memory / State Table** (`.memory`).
+3. **Codebase Walkthroughs**: When source files are provided, open `/details` with an **Inter-File Collaboration Map** (file, layer, depends on, called by, role) and map every step to exact line ranges inside the full verbatim files.
 
-When the user runs `/build` with a Sprint plan or topic:
+### Mode 2: `/build` (Single-File Interactive HTML Lesson)
 
-1. **Strict Single-File Output**: Output the complete, runnable, self-contained `<!DOCTYPE html>` document inside a single ```html code block without conversational filler before or after, dedicating 100% of the token budget to deep technical content and working code.
-2. **Enforce the Reference Architecture**: Refer to `references/html-architecture.md` and `references/sprint_6_example.html` to ensure every UI component, CSS rule, mobile drawer behavior, and JavaScript state handler matches the exact specification.
-3. **Never Truncate Content**: Write out all chapters, code snippets, quizzes, and interactive simulators in full. Never use placeholders like `<!-- Add more chapters here -->` or `// TODO`.
-4. **Embed Lightweight SVG Woodcut Illustrations**: Always use clean, high-contrast inline `<svg>` woodcut-style animal illustrations rather than multi-kilobyte Base64 strings so token budget goes toward rich educational explanations and interactive labs.
-5. **Persist Progress with `localStorage`**: Include the automatic `localStorage` persistence layer keyed by a unique `SPRINT_STORAGE_KEY` (e.g., `oreilly_sprint_java_01`) so completed chapters, quiz answers, dark mode preference, and capstone checkboxes survive page reloads on desktop and mobile.
+Read `references/design-system.md`, `references/isometric-svg-guide.md`, and `references/lesson-data-schema.md`, then generate a zero-dependency single-file HTML lesson:
 
-### Mode 3: `/lab` or `/fix` (Targeted Simulator & Section Upgrade)
+1. **App Shell (Desktop + Tablet + Mobile)**:
+   - **Topbar (`64px` desktop / `56px` mobile)**: Menu button (`< 1260px`), dynamic course brand mark + `<mark>` title, working nav tabs only (`Learn`, `Cheatsheet` if included; omit dead tabs and third-party author credits), search trigger (`Ctrl K`), `EN`/`AR` language toggle, and Light/Dark theme toggle.
+   - **Left Sidebar (`262-276px` desktop / off-canvas drawer `< 1260px`)**: Course tree with collapsible chapters, connector guide lines, lesson counts, active coral highlight, and bottom `Progress` pill.
+   - **Center Lesson Card**: `h1` title + chapter trail + 4-step isometric `.stairs` progress graphic, flex-filling `.system-view` isometric stage (with fading diamond floor grid and playback/fullscreen/zoom controls), and `.steps` horizontal step rail with `<-/->` keyboard navigation.
+   - **Right Reading Rail (`400-440px` desktop, scrolls independently)**: `.step-card` (counter, 1-word chip, title, paragraphs, coral `.note`, `Back` / `Next: <next label>` buttons) + dark `.code-panel` (line numbers, hanging indents, `.has-focus`/`.is-focus` spotlighting; plus file tabs and cross-file jump chips for codebases) + `.facts-card` or `.memory` table.
+   - **Mobile Reordering (`<= 899px` / `<= 639px`)**: Apply `display: contents` on `.lesson` and `.rail` so content flows as: Lesson Head -> Sticky Full-Bleed Isometric Diagram (`top: 0`) -> Step Card -> Steps Rail -> Code Panel -> Facts/Memory Card, with `.step-card__nav` fixed at the bottom (`backdrop-filter: blur(10px)`).
+2. **Bespoke Isometric Diagram and Gestures**:
+   - Render a topic-specific animated SVG scene per step using Algo Lab primitives (cream top, light left face, blush right face with diagonal coral hatch, crisp ink outlines, dark pill tags).
+   - Wire `requestAnimationFrame` + `path.getPointAtLength()` for moving packets, `Play/Pause/Replay`, `Fullscreen`, and zoom-conditional mobile gestures (swipe changes step at `scale === 1` with RTL inversion; drag pans when `scale > 1`; pinch-to-zoom and double-tap zoom with dynamic `Fit` button).
+3. **Structured Data Contract**: Embed all lesson content, bilingual strings, step diagram states, and source files inside `<script id="lesson-data" type="application/json">` separate from the rendering engine.
+4. **Canvas Verification**: Write to `artifacts/file_generation/ttl=63d/output/<slug>.html` and call `google:show_file`. Confirm `is_canvas: true` (if a file-tag fallback occurs due to size, compact data/CSS and re-show).
 
-When the user runs `/lab` or `/fix`:
+### Mode 3: `/merge` (Unified Multi-Chapter Course App)
 
-1. Generate either the standalone drop-in HTML + JS module for the requested interactive simulator/section, or regenerate the updated full file if requested.
-2. Ensure all interactive controls use touch-friendly targets (`min-height: 38px`), RTL-safe layout with `.ltr-code` for code blocks, and dark-mode compatible classes.
+When the user runs `/merge` with multiple lesson HTML files:
 
-## Mandatory Design & Engineering Standards
+1. **Extract Lesson Data (Backward-Compatible)**: Parse `<script id="lesson-data" type="application/json">` from each file. For legacy `/build-d` files without that script tag, extract the inline `STEPS`/`LESSON_DATA` object cleanly without rewriting lesson text and normalize it into `COURSE_DATA`.
+2. **Deduplicate Engine**: Output one self-contained Algo Lab HTML course shell containing all chapters and lessons in the Left Sidebar Course Tree (single-open accordion chapters, `x/y` completion counters, global `Progress` pill persisted in `localStorage`).
+3. **Wire Cross-Course Navigation**:
+   - Working `Ctrl K` / `Cmd K` Search Modal filtering across all chapters, lessons, steps, files, and rules.
+   - Topbar `Learn` and `Cheatsheets` views (render Cheatsheets as a mobile-first responsive card grid: 1 column `< 720px`, 2 columns desktop, with 1-tap `Open in lesson` jump buttons; never use wide raw tables that clip on mobile).
+   - For large courses (10+ local files), also offer a lightweight zero-dependency Python merge script for instant local bundling.
 
-- **Language & Direction**: RTL Arabic (`dir="rtl" lang="ar"`) for explanations, analogies, and architectural narratives; strict LTR (`dir="ltr"` and `.ltr-code`) for all code blocks, CLI commands, configuration files, and technical identifiers.
-- **O'Reilly Color & Typography System**:
-  - Primary Crimson (`#D3002D`), Editorial Paper Background (`#FAF8F5`), Dark Mode Slate (`#090D16`), and Technical Teal (`#006677`).
-  - Fonts: `Cairo` and `Inter` for UI/prose, `JetBrains Mono` for code and simulators.
-- **Mobile-First Responsiveness**:
-  - Prevent horizontal overflow (`overflow-x: hidden` on `html, body`).
-  - Collapsible off-canvas sidebar drawer (`#sidebarNav`) with backdrop (`#mobileDrawerBackdrop`) on viewports `< 1024px`.
-  - Responsive scrollable wrappers around all comparison tables and wide diagrams.
-- **Interactive Richness**:
-  - Every chapter must include a functional, stateful Vanilla JS lab (not static text).
-  - Pre-assessment (6 questions) and per-chapter quizzes (4 questions each) must show immediate visual feedback (green/red borders) and a detailed Arabic engineering explanation (`#exp-...`).
+### Mode 4: `/fix` (Targeted Upgrade or Bug Fix)
+
+Inspect the provided HTML file, apply the requested visual, responsive, RTL, diagram, or content fix while preserving the Algo Lab tokens and `<script id="lesson-data">` contract, and present the updated `.html` via `google:show_file`.
+
+## Gotchas
+
+- **No whitespace between `.code__line` spans**: Inside `<pre class="code"><code>`, newlines or spaces between `<span class="code__line">` elements create unwanted blank lines. Emit them concatenated with zero inter-tag whitespace.
+- **No CSS `z-index` inside SVG**: Always use the 4 fixed `<g>` layers (`#layer-grid`, `#layer-edges`, `#layer-nodes`, `#layer-overlays`) so cubes never overlap pills or labels.
+- **Diagram nodes are not buttons**: Do not attach click handlers to cubes or edges; reserve pointer interaction on the canvas for swipe, pan, pinch-zoom, and double-tap.
+- **Offline / Android `content://` safety**: Wrap all `localStorage` and `JSON.parse` calls in `try { ... } catch (e) {}` and avoid `alert()`/`confirm()`/`prompt()`.
+- **Keep `dir="ltr"` on SVG and Code**: Even when the page flips to Arabic (`dir="rtl"`), lock `<svg dir="ltr">` and `.code` to LTR with `unicode-bidi: isolate`.
